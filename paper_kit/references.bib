@@ -1,0 +1,389 @@
+% References of the paper kit.
+% 1. Works open on arXiv: titles and author lists as returned by the arXiv API (export.arxiv.org, 2026-11-12);
+%    diacritics written as LaTeX escapes. Two of them are cited as the conference version (year of the conference).
+% 2. Sources the paper rests on that are not arXiv papers (benchmark, scaffold, leaderboard, dataset, issue, Vals AI):
+%    misc entries with URL and access date. Pages read 2026-11-13; openai.com refused automated access (HTTP 403), so
+%    its URL and release month are taken from the link on the Vals AI page.
+% 3. Journal and conference papers (patch correctness assessment, methods, the NeurIPS version of SWE-agent): title,
+%    authors, venue, volume, pages, year and DOI as registered at Crossref (api.crossref.org, 2026-12-03), checked
+%    against Semantic Scholar; Crossref markup removed, the first word after a colon or question mark capitalised.
+%    Details and the abstracts: reports/REFS_SCOPUS.md. JMLR registers no DOI: the scikit-learn paper is taken from
+%    its JMLR page (authors, volume, number, pages, year; read 2026-12-03) and cited by its URL.
+% BibTeX has no comments: outside an entry, any at-sign starts an entry, so comments here never contain one.
+% In the misc entries, note is short and printed; annote keeps the details of access and provenance and is not printed
+% by IEEEtran.bst.
+
+@misc{shi2026hardissue,
+  title         = {{Hard Issue, Weak Model, or Bad Run? Rethinking Failure Prediction for Coding Agents}},
+  author        = {Xingyue Shi and Wesley K. G. Assun{\c{c}}{\~a}o},
+  year          = {2026},
+  eprint        = {2611.08285},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.SE},
+  url           = {https://arxiv.org/abs/2611.08285}
+}
+
+@misc{esfandyaridoulabi2026disentangling,
+  title         = {{Disentangling Task Difficulty from Run-Level Failure in Agent Failure Prediction}},
+  author        = {Mohsen EsfandyariDoulabi and Lawrence Arkoh and Biruk Tadesse and Vaishvi Patel and Mehul Sharma and Marcelo d'Amorim and Wesley Assun{\c{c}}{\~a}o},
+  year          = {2026},
+  eprint        = {2610.05572},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  url           = {https://arxiv.org/abs/2610.05572}
+}
+
+@misc{huang2026insecure,
+  title         = {{Language Models Are ``Insecure'' Reporters}},
+  author        = {Jenny Y. Huang and Jiameng Fan and Ahmed Imtiaz Humayun and Maximillian Chen and Tian Qin and Run Chen and Vidhya Navalpakkam and Hongxiang Gu},
+  year          = {2026},
+  eprint        = {2609.36139},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CL},
+  url           = {https://arxiv.org/abs/2609.36139}
+}
+
+@misc{cho2026automata,
+  title         = {{Automata from Agent Traces: Failure and Next-Step Prediction}},
+  author        = {Seonglae Cho and Franklin Cardenoso Fernandez and Umar Mohammed and Zekun Wu and Kleyton Da Costa and Ilham Wicaksono and Adriano Koshiyama},
+  year          = {2026},
+  eprint        = {2608.23670},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI},
+  url           = {https://arxiv.org/abs/2608.23670}
+}
+
+@misc{advani2026confident,
+  title         = {{From Confident Closing to Silent Failure: Characterizing False Success in LLM Agents}},
+  author        = {Laksh Advani},
+  year          = {2026},
+  eprint        = {2606.09863},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  note          = {Accepted to FAGEN@ICML2026},
+  url           = {https://arxiv.org/abs/2606.09863}
+}
+
+@misc{mehta2026confident,
+  title         = {{Confident and Wrong: Silent Semantic Failures in Coding Agents}},
+  author        = {Aman Mehta},
+  year          = {2026},
+  eprint        = {2603.25764},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.SE},
+  url           = {https://arxiv.org/abs/2603.25764}
+}
+
+@misc{li2026laststep,
+  title         = {{Last Step Matters: Early Uncertainty Cannot Predict Failure in Long-Horizon Agents}},
+  author        = {Zongyue Li and Chengyue Yu and Lei Zang and Chenyi Zhuang and Linjian Mo and Leilei Gan},
+  year          = {2026},
+  eprint        = {2608.29685},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  note          = {Accepted to the Main Conference of EMNLP 2026},
+  url           = {https://arxiv.org/abs/2608.29685}
+}
+
+@misc{mehtiyev2026beyond,
+  title         = {{Beyond Resolution Rates: Behavioral Drivers of Coding Agent Success and Failure}},
+  author        = {Tural Mehtiyev and Wesley Assun{\c{c}}{\~a}o},
+  year          = {2026},
+  eprint        = {2604.02547},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.SE},
+  url           = {https://arxiv.org/abs/2604.02547}
+}
+
+@misc{shu2026resolverate,
+  title         = {{What Resolve Rate Hides: Trajectory Structure Diagnostics for Coding Agents}},
+  author        = {Rui Shu and Chun Yong Chong and Xin Zhou and Yun Peng and Zihan Wu and Xu Han and Zeyang Zhuang and Guowen Yuan and Yuan Wang},
+  year          = {2026},
+  eprint        = {2607.06184},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.SE},
+  url           = {https://arxiv.org/abs/2607.06184}
+}
+
+@misc{shi2026earlyeval,
+  title         = {{EarlyEval: Cheaper Agent Evaluation via Early Outcome Prediction}},
+  author        = {Yuling Shi and Zhensu Sun and Junsen Dong and Chengcheng Wan and David Lo and Xiaodong Gu},
+  year          = {2026},
+  eprint        = {2609.02783},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CL},
+  url           = {https://arxiv.org/abs/2609.02783}
+}
+
+@misc{wang2026failfast,
+  title         = {{Fail-Fast, Restart-Smart: Early Failure Prediction and Restart for SWE Agentic Tasks}},
+  author        = {Chenyu Wang and Yunbo Lyu and Junda He and Zhou Yang and Chenxing Zhong and Yaniv Harel and David Lo},
+  year          = {2026},
+  eprint        = {2608.03222},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.SE},
+  url           = {https://arxiv.org/abs/2608.03222}
+}
+
+@misc{shum2025swerm,
+  title         = {{SWE-RM: Execution-free Feedback For Software Engineering Agents}},
+  author        = {KaShun Shum and Binyuan Hui and Jiawei Chen and Lei Zhang and X. W. and Jiaxi Yang and Yuzhen Huang and Junyang Lin and Junxian He},
+  year          = {2025},
+  eprint        = {2512.21919},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CL},
+  url           = {https://arxiv.org/abs/2512.21919}
+}
+
+@misc{bjarnason2026randomness,
+  title         = {{On Randomness in Agentic Evals}},
+  author        = {Bjarni Haukur Bjarnason and Andr{\'e} Silva and Martin Monperrus},
+  year          = {2026},
+  eprint        = {2602.07150},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.LG},
+  url           = {https://arxiv.org/abs/2602.07150}
+}
+
+@misc{kaddour2026agentic,
+  title         = {{Agentic Uncertainty Reveals Agentic Overconfidence}},
+  author        = {Jean Kaddour and Srijan Patel and Gb{\`e}tondji Dovonon and Leo Richter and Pasquale Minervini and Matt J. Kusner},
+  year          = {2026},
+  eprint        = {2602.06948},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI},
+  url           = {https://arxiv.org/abs/2602.06948}
+}
+
+@misc{chen2026agenttests,
+  title         = {{Rethinking the Value of Agent-Generated Tests for LLM-Based Software Engineering Agents}},
+  author        = {Zhi Chen and Zhensu Sun and Yuling Shi and Chao Peng and Xiaodong Gu and David Lo and Lingxiao Jiang},
+  year          = {2026},
+  eprint        = {2602.07900},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.SE},
+  url           = {https://arxiv.org/abs/2602.07900}
+}
+
+@misc{khullar2026selfattribution,
+  title         = {{Self-Attribution Bias: When AI Monitors Go Easy on Themselves}},
+  author        = {Dipika Khullar and Jack Hopkins and Rowan Wang and Fabien Roger},
+  year          = {2026},
+  eprint        = {2603.04582},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI},
+  url           = {https://arxiv.org/abs/2603.04582}
+}
+
+@misc{ge2026psychometrics,
+  title         = {{Agent psychometrics: Task-level performance prediction in agentic coding benchmarks}},
+  author        = {Chris Ge and Daria Kryvosheieva and Daniel Fried and Uzay Girit and Kaivalya Hariharan},
+  year          = {2026},
+  eprint        = {2604.00594},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.AI},
+  url           = {https://arxiv.org/abs/2604.00594}
+}
+
+@inproceedings{pan2025swegym,
+  title         = {{Training Software Engineering Agents and Verifiers with SWE-Gym}},
+  author        = {Jiayi Pan and Xingyao Wang and Graham Neubig and Navdeep Jaitly and Heng Ji and Alane Suhr and Yizhe Zhang},
+  booktitle     = {Proceedings of the 42nd International Conference on Machine Learning (ICML)},
+  year          = {2025},
+  eprint        = {2412.21139},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.SE},
+  note          = {arXiv first version 2024-12-30; accepted at ICML 2025},
+  url           = {https://arxiv.org/abs/2412.21139}
+}
+
+@misc{jain2025r2egym,
+  title         = {{R2E-Gym: Procedural Environments and Hybrid Verifiers for Scaling Open-Weights SWE Agents}},
+  author        = {Naman Jain and Jaskirat Singh and Manish Shetty and Liang Zheng and Koushik Sen and Ion Stoica},
+  year          = {2025},
+  eprint        = {2504.07164},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.SE},
+  url           = {https://arxiv.org/abs/2504.07164}
+}
+
+@inproceedings{jimenez2024swebench,
+  title         = {{SWE-bench: Can Language Models Resolve Real-World GitHub Issues?}},
+  author        = {Carlos E. Jimenez and John Yang and Alexander Wettig and Shunyu Yao and Kexin Pei and Ofir Press and Karthik Narasimhan},
+  booktitle     = {The Twelfth International Conference on Learning Representations (ICLR)},
+  year          = {2024},
+  eprint        = {2310.06770},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.CL},
+  note          = {arXiv first version 2023},
+  url           = {https://arxiv.org/abs/2310.06770}
+}
+
+% ------------------------------------------------------------------ journal and conference papers (Crossref, DOI)
+
+@inproceedings{yang2024sweagent,
+  title        = {{SWE-agent: Agent-Computer Interfaces Enable Automated Software Engineering}},
+  author       = {John Yang and Carlos Jimenez and Alexander Wettig and Kilian Lieret and Shunyu Yao and Karthik Narasimhan and Ofir Press},
+  booktitle    = {Advances in Neural Information Processing Systems 37 (NeurIPS 2024)},
+  pages        = {50528--50652},
+  year         = {2024},
+  publisher    = {Neural Information Processing Systems Foundation, Inc.},
+  doi          = {10.52202/079017-1601}
+}
+
+@inproceedings{smith2015cure,
+  title        = {{Is the cure worse than the disease? Overfitting in automated program repair}},
+  author       = {Edward K. Smith and Earl T. Barr and Le Goues, Claire and Yuriy Brun},
+  booktitle    = {Proceedings of the 2015 10th Joint Meeting on Foundations of Software Engineering (ESEC/FSE)},
+  pages        = {532--543},
+  year         = {2015},
+  publisher    = {ACM},
+  doi          = {10.1145/2786805.2786825}
+}
+
+@inproceedings{xiong2018patch,
+  title        = {{Identifying patch correctness in test-based program repair}},
+  author       = {Yingfei Xiong and Xinyuan Liu and Muhan Zeng and Lu Zhang and Gang Huang},
+  booktitle    = {Proceedings of the 40th International Conference on Software Engineering (ICSE)},
+  pages        = {789--799},
+  year         = {2018},
+  publisher    = {ACM},
+  doi          = {10.1145/3180155.3180182}
+}
+
+@inproceedings{wang2020apca,
+  title        = {{Automated patch correctness assessment: How far are we?}},
+  author       = {Shangwen Wang and Ming Wen and Bo Lin and Hongjun Wu and Yihao Qin and Deqing Zou and Xiaoguang Mao and Hai Jin},
+  booktitle    = {Proceedings of the 35th IEEE/ACM International Conference on Automated Software Engineering (ASE)},
+  pages        = {968--980},
+  year         = {2020},
+  publisher    = {ACM},
+  doi          = {10.1145/3324884.3416590}
+}
+
+@inproceedings{tian2020representation,
+  title        = {{Evaluating representation learning of code changes for predicting patch correctness in program repair}},
+  author       = {Haoye Tian and Kui Liu and Abdoul Kader Kabor{\'e} and Anil Koyuncu and Li Li and Jacques Klein and Tegawend{\'e} F. Bissyand{\'e}},
+  booktitle    = {Proceedings of the 35th IEEE/ACM International Conference on Automated Software Engineering (ASE)},
+  pages        = {981--992},
+  year         = {2020},
+  publisher    = {ACM},
+  doi          = {10.1145/3324884.3416532}
+}
+
+@article{fawcett2006roc,
+  title        = {{An introduction to ROC analysis}},
+  author       = {Tom Fawcett},
+  journal      = {Pattern Recognition Letters},
+  volume       = {27},
+  number       = {8},
+  pages        = {861--874},
+  year         = {2006},
+  publisher    = {Elsevier},
+  doi          = {10.1016/j.patrec.2005.10.010}
+}
+
+@article{efron1979bootstrap,
+  title        = {{Bootstrap Methods: Another Look at the Jackknife}},
+  author       = {B. Efron},
+  journal      = {The Annals of Statistics},
+  volume       = {7},
+  number       = {1},
+  pages        = {1--26},
+  year         = {1979},
+  publisher    = {Institute of Mathematical Statistics},
+  doi          = {10.1214/aos/1176344552}
+}
+
+@article{salton1988tfidf,
+  title        = {{Term-weighting approaches in automatic text retrieval}},
+  author       = {Gerard Salton and Christopher Buckley},
+  journal      = {Information Processing \& Management},
+  volume       = {24},
+  number       = {5},
+  pages        = {513--523},
+  year         = {1988},
+  publisher    = {Elsevier},
+  doi          = {10.1016/0306-4573(88)90021-0}
+}
+
+@article{nakagawa2013r2,
+  title        = {{A general and simple method for obtaining $R^2$ from generalized linear mixed-effects models}},
+  author       = {Shinichi Nakagawa and Holger Schielzeth},
+  journal      = {Methods in Ecology and Evolution},
+  volume       = {4},
+  number       = {2},
+  pages        = {133--142},
+  year         = {2013},
+  publisher    = {Wiley},
+  doi          = {10.1111/j.2041-210x.2012.00261.x}
+}
+
+@article{pedregosa2011sklearn,
+  title        = {{Scikit-learn: Machine Learning in Python}},
+  author       = {Fabian Pedregosa and Ga{\"e}l Varoquaux and Alexandre Gramfort and Vincent Michel and Bertrand Thirion and Olivier Grisel and Mathieu Blondel and Peter Prettenhofer and Ron Weiss and Vincent Dubourg and Jake Vanderplas and Alexandre Passos and David Cournapeau and Matthieu Brucher and Matthieu Perrot and {\'E}douard Duchesnay},
+  journal      = {Journal of Machine Learning Research},
+  volume       = {12},
+  number       = {85},
+  pages        = {2825--2830},
+  year         = {2011},
+  url          = {https://jmlr.org/papers/v12/pedregosa11a.html}
+}
+
+% ------------------------------------------------------------------ not on arXiv (misc, URL, access date)
+
+@misc{openai2024sweverified,
+  title        = {{Introducing SWE-bench Verified}},
+  author       = {{OpenAI}},
+  year         = {2024},
+  month        = aug,
+  url          = {https://openai.com/index/introducing-swe-bench-verified/},
+  annote       = {Accessed 2026-11-13 (the page refused automated access; URL and release month as linked from the Vals AI SWE-bench Verified page). Data: Hugging Face dataset princeton-nlp/SWE-bench\_Verified, revision c104f840cc67f8b6eec6f759ebc8b2693d585d4a, a human-validated subset of 500 SWE-bench test instances},
+  note         = {Accessed 2026-11-13}
+}
+
+@misc{minisweagent2025,
+  title        = {{mini-SWE-agent}},
+  author       = {{SWE-agent}},
+  year         = {2025},
+  url          = {https://github.com/SWE-agent/mini-swe-agent},
+  annote       = {GitHub repository, MIT license. Versions in the corpus: 1.0.0, 1.9.1, 1.13.3, 1.15.0, 1.17.0, 1.17.1, 1.17.2 and 2.0.0 (releases 1.9.1 to 2.0.0 seen on the releases page; 1.0.0 not checked). Accessed 2026-11-13},
+  note         = {{GitHub} repository; scaffold versions 1.0.0 to 2.0.0. Accessed 2026-11-13}
+}
+
+@misc{swebench2026bashonly,
+  title        = {{SWE-bench Leaderboards: Bash Only}},
+  author       = {{SWE-bench}},
+  year         = {2026},
+  url          = {https://www.swebench.com/},
+  annote       = {Leaderboard tab ``Bash Only'' (SWE-bench Verified, mini-SWE-agent). Trajectories and evaluation logs from the public bucket s3://swe-bench-submissions/bash-only/ (not versioned), downloaded 2026-09-23/24 (16 runs) and 2026-11-08 (4 runs). Accessed 2026-11-13},
+  note         = {Leaderboard tab ``Bash Only''; trajectories and evaluation logs from the public submissions bucket. Accessed 2026-11-13}
+}
+
+@misc{assertkth2026artifacts,
+  title        = {{agentic-evals-artifacts}},
+  author       = {{ASSERT-KTH}},
+  year         = {2026},
+  url          = {https://huggingface.co/datasets/ASSERT-KTH/agentic-evals-artifacts},
+  annote       = {Hugging Face dataset, revision 5db0c4b69382d160a313d7ceaded915398c63e13, license CC BY 4.0; trajectories and evaluation results of arXiv:2602.07150. Accessed 2026-11-13},
+  note         = {{Hugging Face} dataset, revision 5db0c4b. Accessed 2026-11-13}
+}
+
+@misc{swebench2025issue484,
+  title        = {{[Dataset \& Code Fix] Resolve gold patch validation failures caused by environment and dependency mismatches (Astropy \& PSF Requests)}},
+  author       = {{wentinghome}},
+  year         = {2025},
+  month        = oct,
+  url          = {https://github.com/SWE-bench/SWE-bench/issues/484},
+  annote       = {GitHub issue \#484 of SWE-bench/SWE-bench, opened 2025-10-16 by user wentinghome, closed 2026-03-18; lists psf\_\_requests-1724, -1766, -1921 and -2317, whose tests call http://httpbin.org/, which ``intermittently returns 503 errors''. Accessed 2026-11-13},
+  note         = {{GitHub} issue \#484. Accessed 2026-11-13}
+}
+
+@misc{valsai2026swebench,
+  title        = {{SWE-bench Verified Leaderboard and Methodology}},
+  author       = {{Vals AI}},
+  year         = {2026},
+  url          = {https://www.vals.ai/benchmarks/swebench},
+  annote       = {Updated 2026-09-01; marked as an archived benchmark (``performance on this benchmark has saturated''); top entry Claude Opus 5 (mini-SWE-agent), 97.00\%. Accessed 2026-11-13},
+  note         = {Archived benchmark: ``performance on this benchmark has saturated''. Accessed 2026-11-13}
+}

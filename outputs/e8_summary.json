@@ -1,0 +1,97 @@
+{
+ "dataset": {
+  "repo": "ASSERT-KTH/agentic-evals-artifacts",
+  "revision": "5db0c4b69382d160a313d7ceaded915398c63e13",
+  "settings": [
+   "nano-agent-Qwen_Qwen3-32B",
+   "nano-agent-mistral_devstral-2512"
+  ],
+  "excluded": [
+   "nano-agent-agentica-org_DeepSWE-Preview"
+  ]
+ },
+ "build": {
+  "runs": 13778,
+  "exclusions": {
+   "nano-agent-Qwen_Qwen3-32B|empty_patch": 742,
+   "nano-agent-Qwen_Qwen3-32B|eval_error": 11,
+   "nano-agent-agentica-org_DeepSWE-Preview|empty_patch": 425,
+   "nano-agent-agentica-org_DeepSWE-Preview|eval_error": 22,
+   "nano-agent-mistral_devstral-2512|empty_patch": 21,
+   "nano-agent-mistral_devstral-2512|eval_error": 1
+  },
+  "seconds": 423.8
+ },
+ "descriptives": {
+  "nano-agent-Qwen_Qwen3-32B": {
+   "runs": 4247,
+   "tasks": 496,
+   "units": 496,
+   "units_with_both": 146,
+   "within_pairs": 2176,
+   "all_pairs": 2807532,
+   "same_unit_share": 0.0007750579512539839,
+   "unresolved_share": 0.8071579938780316,
+   "ended_by_final_message": 0.9842241582293384,
+   "median_n_steps": 7.0,
+   "has_any_verification": 0.0063574287732517075,
+   "share_edit_mean": 0.2946637784560609,
+   "share_verify_mean": 0.0008885243758699179,
+   "nonzero_rc_share_mean": 0.13275090413522536,
+   "runs_per_unit_median": 9.5
+  },
+  "nano-agent-mistral_devstral-2512": {
+   "runs": 4978,
+   "tasks": 500,
+   "units": 500,
+   "units_with_both": 180,
+   "within_pairs": 2920,
+   "all_pairs": 5721777,
+   "same_unit_share": 0.0005103309688581012,
+   "unresolved_share": 0.3617918842908799,
+   "ended_by_final_message": 0.8055443953394937,
+   "median_n_steps": 66.0,
+   "has_any_verification": 0.9329047810365608,
+   "share_edit_mean": 0.15394602591390652,
+   "share_verify_mean": 0.1076156687651216,
+   "nonzero_rc_share_mean": 0.10968009634959608,
+   "runs_per_unit_median": 10.0
+  },
+  "all": {
+   "runs": 9225,
+   "tasks": 500,
+   "units": 996,
+   "units_with_both": 326,
+   "within_pairs": 5096,
+   "all_pairs": 20895084,
+   "same_unit_share": 0.00024388511670974858,
+   "unresolved_share": 0.5668292682926829,
+   "ended_by_final_message": 0.8878048780487805,
+   "median_n_steps": 37.0,
+   "has_any_verification": 0.5063414634146342,
+   "share_edit_mean": 0.21872958093250053,
+   "share_verify_mean": 0.05848068966255771,
+   "nonzero_rc_share_mean": 0.12030142108299094,
+   "runs_per_unit_median": 10.0
+  }
+ },
+ "criteria": {
+  "nano-agent-Qwen_Qwen3-32B": {
+   "signal": false,
+   "practical": false,
+   "struct_over_length": false
+  },
+  "nano-agent-mistral_devstral-2512": {
+   "signal": true,
+   "practical": false,
+   "struct_over_length": true
+  },
+  "all": {
+   "signal": true,
+   "practical": false,
+   "struct_over_length": true
+  }
+ },
+ "leaderboard_runs": 7864,
+ "seconds": 4.5
+}

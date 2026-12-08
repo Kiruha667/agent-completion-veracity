@@ -1,0 +1,35 @@
+# raw data, interim artifacts and embedding caches are never committed: only data/demo/ is (docs/REPRODUCE.md, section 2)
+data/*
+!data/demo/
+# demo data published as GitHub Release assets of the research repository only
+data/demo/steps.parquet
+data/demo/steps.parquet.part
+data/demo/demo_lib.zip
+.venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.pytest_cache/
+kaggle/build/
+kaggle/pulled/
+
+# features.csv is 109 MB (> GitHub 100 MB limit): the repository keeps outputs/features.csv.gz
+outputs/features.csv
+
+# local run of notebooks/visual_demo.ipynb: downloaded inputs and the executed copy
+visual_demo_data/
+visual_demo_results.json
+*.executed.ipynb
+
+# the paper (paper/, LaTeX): the built PDF, figure PDFs and the intermediate files of latexmk are never committed; the
+# build is reported in paper/BUILD.md (python -m src.paper_build)
+*.pdf
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.fdb_latexmk
+paper/*.fls
+paper/*.log
+paper/*.out
+paper/*.synctex.gz
+paper/*.toc

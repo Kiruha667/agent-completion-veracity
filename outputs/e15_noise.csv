@@ -1,0 +1,4 @@
+scope,identical_pairs,units_with_identical_pairs,discordant_identical_pairs,d,eps,within_pairs,s,ceiling_direct,share_attempts_with_empty_diff,d_lo,d_hi,eps_lo,eps_hi,s_lo,s_hi
+nano-agent-Qwen_Qwen3-32B,2276,239,4,0.001757,0.00088,2176,0.001838,0.999081,0.0,0.0,0.004591,0.0,0.002301,0.0,0.004731
+nano-agent-mistral_devstral-2512,2609,237,0,0.0,0.0,2920,0.0,1.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0
+all,4885,476,4,0.000819,0.00041,5096,0.000785,0.999608,0.0,0.0,0.002082,0.0,0.001042,0.0,0.001975
