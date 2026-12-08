@@ -16,7 +16,7 @@ outcome: spontaneous success claims and confidence elicited by a question.
 
 | path | contents |
 |---|---|
-| `paper/` | LaTeX source of the paper (`main.tex`, `sections/`, `refs.bib`, `figures/`); `CHECK.md` is the number check, `BUILD.md` the build report |
+| `paper/` | LaTeX source of the paper (`main.tex`, `sections/`, `refs.bib`, `figures/`); `CHECK.md` is the number check, `BUILD.md` the build report; `source/` holds the author's text (Markdown export of the manuscript) and `TEXT_TRANSFER.md` checks, sentence by sentence, that the LaTeX text is that text (`python -m src.paper_text_transfer`) |
 | `paper_kit/12_numbers_index.md` | index of every number in the paper: key, value, population, source report and line |
 | `paper_kit/references.bib`, `paper_kit/figures/` | originals of `paper/refs.bib` and `paper/figures/` (`src.paper_check` checks that the copies are identical) |
 | `paper_kit/CHECK.md` | check of the index against its sources: the value of every row is on the cited line |
