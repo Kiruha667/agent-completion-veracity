@@ -19,6 +19,8 @@ outcome: spontaneous success claims and confidence elicited by a question.
 | `paper/` | LaTeX source of the paper (`main.tex`, `sections/`, `refs.bib`, `figures/`); `CHECK.md` is the number check, `BUILD.md` the build report |
 | `paper_kit/12_numbers_index.md` | index of every number in the paper: key, value, population, source report and line |
 | `paper_kit/references.bib`, `paper_kit/figures/` | originals of `paper/refs.bib` and `paper/figures/` (`src.paper_check` checks that the copies are identical) |
+| `paper_kit/CHECK.md` | check of the index against its sources: the value of every row is on the cited line |
+| `review/` | from the independent review: `REVIEW.md` (source of three numbers of the paper, keys `rev.*`) and `results/01_leaderboard.json` (the value the post hoc check must reproduce) |
 | `reports/` | protocols of the stages (`*_PROTOCOL.md`) and their reports (`*_REPORT.md`, `E0_inventory.md`, `E4_results.md`, `G0_*.md`, ...) |
 | `src/` | pipeline code: data adapters (`src/adapters/`), stages `e7_…`–`e16_…`, G0 claim detector, iteration 1 (E1–E4), paper population, post hoc check, paper check and build |
 | `demo_lib/` | the 21 structure features `S` and the phase labelling used by stages E7–E16 |
@@ -44,6 +46,7 @@ python -m pip install -r requirements.txt
 ```
 python -m pytest tests
 python -m src.paper_check
+python -m src.paper_kit.build check
 python -m src.paper_build
 jupyter nbconvert --to notebook --execute notebooks/visual_demo.ipynb --output visual_demo.executed.ipynb
 ```
@@ -52,12 +55,20 @@ jupyter nbconvert --to notebook --execute notebooks/visual_demo.ipynb --output v
 - `python -m src.paper_check` → `paper/CHECK.md`: every `\numsrc{key@Lline}{value}` in `paper/sections/*.tex` is
   compared with its row in `paper_kit/12_numbers_index.md`; each row names the report and line the number comes from.
   The check also reports numbers printed without `\numsrc` and `\cite` keys missing from `paper/refs.bib`.
+- `python -m src.paper_kit.build check` → `paper_kit/CHECK.md`: the value of every row of the index is on the cited
+  line of its source (report, review or code). With the two checks above, every number of the paper is traced to the
+  line of the report it comes from.
 - `python -m src.paper_build` → `paper/main.pdf` and `paper/BUILD.md`: needs TeX Live with `latexmk` and IEEEtran,
   on `PATH` or in `TEXLIVE_BIN`.
 - The notebook needs `nbconvert` and `ipykernel`, which are not in `requirements.txt`. It downloads its inputs pinned
   by commit and SHA256 from the public research repository below, then retrains `M`, `S` and `M+S` on
   `data/demo/runs.parquet`. It checks the main result with `assert`: `M+S` AUROC 0.685 overall and 0.689 within task,
   precision@10% 0.656.
+
+These steps also run from the saved `outputs/` alone and rewrite them unchanged (only the `seconds` timing fields
+differ): `python -m src.posthoc_within_task_fe`, `python -m src.paper_figures`, `python -m src.e7_addendum`,
+`python -m src.g0_mutual_information`, `python -m src.paper_population report`, `python -m src.e15_consolidation lb`,
+and `analyze` of `src.e11_elicitation`, `src.e11b_finished_pairs` and `src.e16_c3_confirm`.
 
 **2. From the public raw data (hours).** Each stage writes its files in `outputs/` and its report. Some stages
 stop when a fixed check fails: E7, for example, stops if `S` does not give 0.662 / 0.640. The full table with

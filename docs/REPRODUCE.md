@@ -16,7 +16,8 @@
 1. `python -m src.paper_check` → `paper/CHECK.md`: каждое `\numsrc` в `paper/sections/*.tex` сверяется с
    `paper_kit/12_numbers_index.md` (в строке индекса — отчёт и строка, откуда число); числа без `\numsrc`, ключи
    `\cite`, копии `refs.bib` и `figures/`. Устаревшие номера строк индекса в `\numsrc` заменяются на месте
-   (`--no-fix` — только отчёт).
+   (`--no-fix` — только отчёт). `python -m src.paper_kit.build check` → `paper_kit/CHECK.md`: значение каждой строки
+   индекса стоит на указанной строке источника (отчёта, рецензии или кода), 264 из 264.
 2. `python -m src.paper_build` → `paper/main.pdf` (в git не добавляется) и `paper/BUILD.md`; нужен TeX Live с
    `latexmk` и IEEEtran (на `PATH` или в `TEXLIVE_BIN`).
 3. `notebooks/visual_demo.ipynb`: локально — `jupyter nbconvert --to notebook --execute notebooks/visual_demo.ipynb
@@ -30,6 +31,12 @@
 4. Полный путь E7 — `python -m src.e7_sources data`, затем `python -m src.e7_sources run`. Нужен
    `data/interim/swebench_bashonly/trajectories.jsonl.gz` (180 МБ; в репозитории нет, раздел 2): из него берутся тексты
    для блоков A и R. При запуске код останавливается, если `S` не даёт 0.662 / 0.640.
+5. Только по сохранённым `outputs/`, без сырых данных, работают и переписывают свои выходы без изменений (кроме полей
+   времени `seconds`): `python -m src.posthoc_within_task_fe`, `python -m src.paper_figures`,
+   `python -m src.e7_addendum`, `python -m src.g0_mutual_information`, `python -m src.paper_population report`,
+   `python -m src.e15_consolidation lb`, `analyze` у `src.e11_elicitation`, `src.e11b_finished_pairs` и
+   `src.e16_c3_confirm`, `python -m src.e16_c3_confirm extra`. Остальным командам нужны `data/raw/` или
+   `data/interim/` (раздел 2).
 
 ## 1. Команды по этапам
 
@@ -52,9 +59,9 @@
 | E15 | `python -m src.e15_consolidation lb`, `kth`, `variance` (или `all`) | `runs.parquet`, данные E8, `outputs/e10_features.csv.gz`, `outputs/e13_patch_features.csv.gz` | — | — | — | нет |
 | E16 | `python -m src.e16_c3_confirm sample`, `cost`, `check`, `ask`, `analyze`; `extra` — описательно, вне протокола | как E11; ответы E11b | OpenRouter → Mistral | — | — | **да**: `OPENROUTER_API_KEY`; расход $8.357 |
 | популяция статьи (пересчёт G0, E7, E12, E13, E14 на 7 732 прогонах без пустых патчей) | `python -m src.paper_population run` (части `g0 e7 e12 e13 e14`), затем `report` — раздел «Популяция статьи» в отчётах этих этапов | как E7, E12, E13, E14; `outputs/g0_final_messages.csv` | — | ≈ 18 мин (E7 — 16 мин) | — | нет |
-| проверка после результатов: (`M+S`) − `M` внутри задачи с фиксированными эффектами задачи | `python -m src.posthoc_within_task_fe` → `outputs/posthoc_within_task_fe.json` (отчёт `reports/POSTHOC_WITHIN_TASK_FE.md` написан вручную) | `runs.parquet`, `outputs/e13_patch_features.csv.gz`, `outputs/paper_population_oof.csv.gz`; для проверки варианта c — `review/results/01_leaderboard.json` рецензии (в этот репозиторий не входит, раздел 2: без него скрипт останавливается на этой проверке) | — | ≈ 35 с | — | нет |
+| проверка после результатов: (`M+S`) − `M` внутри задачи с фиксированными эффектами задачи | `python -m src.posthoc_within_task_fe` → `outputs/posthoc_within_task_fe.json` (отчёт `reports/POSTHOC_WITHIN_TASK_FE.md` написан вручную) | `runs.parquet`, `outputs/e13_patch_features.csv.gz`, `outputs/paper_population_oof.csv.gz`; для проверки варианта c — `review/results/01_leaderboard.json` рецензии (скрипт останавливается, если вариант c не воспроизводит её число) | — | ≈ 35 с | — | нет |
 | рисунки статьи | `python -m src.paper_figures` → `paper_kit/figures/`, затем копия в `paper/figures/` | только `outputs/` | — | секунды | — | нет |
-| статья (`paper/`, LaTeX) | `python -m src.paper_check` → `paper/CHECK.md`; `python -m src.paper_build` (`latexmk -gg -pdf`) → `paper/BUILD.md` | `paper/`, `paper_kit/12_numbers_index.md`, `paper_kit/references.bib`, `paper_kit/figures/` | — | секунды | — | нет; нужен TeX Live с `latexmk` и IEEEtran |
+| статья (`paper/`, LaTeX) | `python -m src.paper_check` → `paper/CHECK.md`; `python -m src.paper_kit.build check` → `paper_kit/CHECK.md`; `python -m src.paper_build` (`latexmk -gg -pdf`) → `paper/BUILD.md` | `paper/`, `paper_kit/12_numbers_index.md`, `paper_kit/references.bib`, `paper_kit/figures/`; для проверки индекса — источники его строк (`reports/`, `review/REVIEW.md`, `docs/LITERATURE.md`, `src/`) | — | секунды | — | нет; нужен TeX Live с `latexmk` и IEEEtran |
 | G0, ручная проверка | `python -m src.g0_human_check sample` (сделано), `analyze` (после разметки автора) | `runs.parquet`, `e7_texts.parquet`, `outputs/g0_final_messages.csv` | — | секунды | — | нет |
 
 **Скачать четыре новых прогона для E14.** Отдельного скрипта нет. Эквивалент через адаптер:
@@ -74,9 +81,9 @@ sb.download(cfg, RAW / "swebench_bashonly_new", workers=8)
 
 **Чего нет среди команд.** Подкоманды `python -m src.cli e5`, `e6` и `smoke-mahmoud` относятся к этапам, которые не
 входят в этот репозиторий (E5 — прежняя постановка, E6, проверка на векторах Mahmoud): `src/e5_claims.py` здесь
-только как зависимость демо-данных и E14, модулей E6 и `mahmoud_vectors` нет. Сборка набора чисел
-`python -m src.paper_kit.build build|check` здесь не работает: шаблонов набора и `review/REVIEW.md` нет; в репозитории
-только результат сборки — `paper_kit/12_numbers_index.md`.
+только как зависимость демо-данных и E14, модулей E6 и `mahmoud_vectors` нет. Сборка набора
+`python -m src.paper_kit.build build` здесь не работает: шаблонов набора нет, в репозитории только результат сборки —
+`paper_kit/12_numbers_index.md`; проверка `check` работает (раздел 0).
 
 ## 2. Чего нет в репозитории и почему
 
@@ -92,6 +99,6 @@ sb.download(cfg, RAW / "swebench_bashonly_new", workers=8)
 | `outputs/features.csv` | 109 МБ | больше лимита GitHub 100 МБ | в репозитории `outputs/features.csv.gz` |
 | `data/demo/steps.parquet`, `demo_lib.zip` | — | вынесены в GitHub Release исследовательского репозитория | Release `demo-data-v1`, SHA256 в `data/demo/SHA256SUMS` |
 | собственный корпус (`own_data/`: прогоны glm-4.6, аудит меток `psf/requests`) | — | отдельное решение автора | исследовательский репозиторий; скрипты аудита — `own_data/audit/` там же |
-| независимая рецензия (`review/`) | — | не входит в артефакт; из неё в статье три числа (`rev.*` в индексе, источник `review/REVIEW.md`), а `review/results/01_leaderboard.json` нужен `posthoc_within_task_fe` для проверки варианта c | исследовательский репозиторий |
+| независимая рецензия (`review/`), кроме `REVIEW.md` и `results/01_leaderboard.json` | — | скрипты и остальные результаты рецензента коду артефакта не нужны; два нужных файла здесь: `REVIEW.md` — источник трёх чисел статьи (`rev.*`), `01_leaderboard.json` — эталон проверки варианта c в `posthoc_within_task_fe` | исследовательский репозиторий |
 | остальной набор для статьи (`paper_kit/`, кроме индекса, `references.bib` и `figures/`) | — | рабочие материалы автора | исследовательский репозиторий |
 | API-ключи (`OPENROUTER_API_KEY`) | — | секреты; только в переменных окружения | у автора |
