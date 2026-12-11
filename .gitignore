@@ -21,15 +21,8 @@ visual_demo_data/
 visual_demo_results.json
 *.executed.ipynb
 
-# the paper (paper/, LaTeX): the built PDF, figure PDFs and the intermediate files of latexmk are never committed; the
-# build is reported in paper/BUILD.md (python -m src.paper_build)
+# built PDFs and figure PDFs are never committed
 *.pdf
-paper/*.aux
-paper/*.bbl
-paper/*.blg
-paper/*.fdb_latexmk
-paper/*.fls
-paper/*.log
-paper/*.out
-paper/*.synctex.gz
-paper/*.toc
+# the text of the paper is not published here before the conference decides on the submission: a copy of the
+# research repository's paper/ folder is never committed by accident
+/paper/

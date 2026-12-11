@@ -1,7 +1,7 @@
 # agent-completion-veracity
 
-Code, protocols, results and the paper source for *Can We Trust 'Done'? What a Coding Agent's Trajectory Says About
-Its Submitted Patch — and What It Does Not*.
+Code, protocols and results for the paper *Predicting Patch Outcomes from Coding Agent Trajectories on SWE-bench
+Verified*.
 
 ## Research question
 
@@ -16,13 +16,12 @@ outcome: spontaneous success claims and confidence elicited by a question.
 
 | path | contents |
 |---|---|
-| `paper/` | LaTeX source of the paper (`main.tex`, `sections/`, `refs.bib`, `figures/`); `CHECK.md` is the number check, `BUILD.md` the build report; `source/` holds the author's text (Markdown export of the manuscript) and `TEXT_TRANSFER.md` checks, sentence by sentence, that the LaTeX text is that text (`python -m src.paper_text_transfer`) |
 | `paper_kit/12_numbers_index.md` | index of every number in the paper: key, value, population, source report and line |
-| `paper_kit/references.bib`, `paper_kit/figures/` | originals of `paper/refs.bib` and `paper/figures/` (`src.paper_check` checks that the copies are identical) |
+| `paper_kit/references.bib`, `paper_kit/figures/` | bibliography and figures of the paper |
 | `paper_kit/CHECK.md` | check of the index against its sources: the value of every row is on the cited line |
 | `review/` | from the independent review: `REVIEW.md` (source of three numbers of the paper, keys `rev.*`) and `results/01_leaderboard.json` (the value the post hoc check must reproduce) |
 | `reports/` | protocols of the stages (`*_PROTOCOL.md`) and their reports (`*_REPORT.md`, `E0_inventory.md`, `E4_results.md`, `G0_*.md`, ...) |
-| `src/` | pipeline code: data adapters (`src/adapters/`), stages `e7_…`–`e16_…`, G0 claim detector, iteration 1 (E1–E4), paper population, post hoc check, paper check and build |
+| `src/` | pipeline code: data adapters (`src/adapters/`), stages `e7_…`–`e16_…`, G0 claim detector, iteration 1 (E1–E4), paper population, post hoc check, index of the paper's numbers (`src/paper_kit/`) |
 | `demo_lib/` | the 21 structure features `S` and the phase labelling used by stages E7–E16 |
 | `notebooks/` | `visual_demo.ipynb` (demo of the main result) and `build_demo_data.py` (builds `data/demo/runs.parquet`; also imported by E14) |
 | `data/demo/` | `runs.parquet`: one row per leaderboard run with labels and the `S` features; its card and SHA256 sums |
@@ -45,21 +44,14 @@ python -m pip install -r requirements.txt
 
 ```
 python -m pytest tests
-python -m src.paper_check
 python -m src.paper_kit.build check
-python -m src.paper_build
 jupyter nbconvert --to notebook --execute notebooks/visual_demo.ipynb --output visual_demo.executed.ipynb
 ```
 
 - `python -m pytest tests`: unit tests of the copied modules.
-- `python -m src.paper_check` → `paper/CHECK.md`: every `\numsrc{key@Lline}{value}` in `paper/sections/*.tex` is
-  compared with its row in `paper_kit/12_numbers_index.md`; each row names the report and line the number comes from.
-  The check also reports numbers printed without `\numsrc` and `\cite` keys missing from `paper/refs.bib`.
-- `python -m src.paper_kit.build check` → `paper_kit/CHECK.md`: the value of every row of the index is on the cited
-  line of its source (report, review or code). With the two checks above, every number of the paper is traced to the
-  line of the report it comes from.
-- `python -m src.paper_build` → `paper/main.pdf` and `paper/BUILD.md`: needs TeX Live with `latexmk` and IEEEtran,
-  on `PATH` or in `TEXLIVE_BIN`.
+- `python -m src.paper_kit.build check` → `paper_kit/CHECK.md`: every row of `paper_kit/12_numbers_index.md` names
+  the report and line a number of the paper comes from, and the check confirms that the value is on that line of its
+  source (report, review or code).
 - The notebook needs `nbconvert` and `ipykernel`, which are not in `requirements.txt`. It downloads its inputs pinned
   by commit and SHA256 from the public research repository below, then retrains `M`, `S` and `M+S` on
   `data/demo/runs.parquet`. It checks the main result with `assert`: `M+S` AUROC 0.685 overall and 0.689 within task,

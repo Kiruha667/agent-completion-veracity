@@ -11,16 +11,12 @@
 **Время** указано по `outputs/*_summary.json` или по журналам прогонов. **Память** почти нигде не измерялась — это
 отмечено в таблице.
 
-## 0. Проверка статьи и главный результат без сырых данных
+## 0. Проверка чисел статьи и главный результат без сырых данных
 
-1. `python -m src.paper_check` → `paper/CHECK.md`: каждое `\numsrc` в `paper/sections/*.tex` сверяется с
-   `paper_kit/12_numbers_index.md` (в строке индекса — отчёт и строка, откуда число); числа без `\numsrc`, ключи
-   `\cite`, копии `refs.bib` и `figures/`. Устаревшие номера строк индекса в `\numsrc` заменяются на месте
-   (`--no-fix` — только отчёт). `python -m src.paper_kit.build check` → `paper_kit/CHECK.md`: значение каждой строки
-   индекса стоит на указанной строке источника (отчёта, рецензии или кода), 264 из 264.
-2. `python -m src.paper_build` → `paper/main.pdf` (в git не добавляется) и `paper/BUILD.md`; нужен TeX Live с
-   `latexmk` и IEEEtran (на `PATH` или в `TEXLIVE_BIN`).
-3. `notebooks/visual_demo.ipynb`: локально — `jupyter nbconvert --to notebook --execute notebooks/visual_demo.ipynb
+1. `python -m src.paper_kit.build check` → `paper_kit/CHECK.md`: в каждой строке `paper_kit/12_numbers_index.md` —
+   число статьи, отчёт и строка, откуда оно; проверка подтверждает, что значение стоит на указанной строке источника
+   (отчёта, рецензии или кода).
+2. `notebooks/visual_demo.ipynb`: локально — `jupyter nbconvert --to notebook --execute notebooks/visual_demo.ipynb
    --output visual_demo.executed.ipynb` (нужны `nbconvert` и `ipykernel`, их нет в `requirements.txt`), около 1–2
    минут. Ноутбук скачивает входные файлы по прямым ссылкам на публичный исследовательский репозиторий, привязанным к
    одному коммиту, и сверяет SHA256 каждого: `data/demo/runs.parquet`, `demo_lib/`, `outputs/e8_metrics.csv`,
@@ -28,10 +24,10 @@
    не входят). Переменная `VISUAL_DEMO_BASE_URL` задаёт другой источник тех же файлов. Числа сверяются через
    `assert`: `M` 0.593 / 0.742, `M+S` 0.685 / 0.689 (общий / внутри задачи), precision@10% `M+S` 0.656, 1 987 пар
    близких по силе моделей.
-4. Полный путь E7 — `python -m src.e7_sources data`, затем `python -m src.e7_sources run`. Нужен
+3. Полный путь E7 — `python -m src.e7_sources data`, затем `python -m src.e7_sources run`. Нужен
    `data/interim/swebench_bashonly/trajectories.jsonl.gz` (180 МБ; в репозитории нет, раздел 2): из него берутся тексты
    для блоков A и R. При запуске код останавливается, если `S` не даёт 0.662 / 0.640.
-5. Только по сохранённым `outputs/`, без сырых данных, работают и переписывают свои выходы без изменений (кроме полей
+4. Только по сохранённым `outputs/`, без сырых данных, работают и переписывают свои выходы без изменений (кроме полей
    времени `seconds`): `python -m src.posthoc_within_task_fe`, `python -m src.paper_figures`,
    `python -m src.e7_addendum`, `python -m src.g0_mutual_information`, `python -m src.paper_population report`,
    `python -m src.e15_consolidation lb`, `analyze` у `src.e11_elicitation`, `src.e11b_finished_pairs` и
@@ -60,8 +56,8 @@
 | E16 | `python -m src.e16_c3_confirm sample`, `cost`, `check`, `ask`, `analyze`; `extra` — описательно, вне протокола | как E11; ответы E11b | OpenRouter → Mistral | — | — | **да**: `OPENROUTER_API_KEY`; расход $8.357 |
 | популяция статьи (пересчёт G0, E7, E12, E13, E14 на 7 732 прогонах без пустых патчей) | `python -m src.paper_population run` (части `g0 e7 e12 e13 e14`), затем `report` — раздел «Популяция статьи» в отчётах этих этапов | как E7, E12, E13, E14; `outputs/g0_final_messages.csv` | — | ≈ 18 мин (E7 — 16 мин) | — | нет |
 | проверка после результатов: (`M+S`) − `M` внутри задачи с фиксированными эффектами задачи | `python -m src.posthoc_within_task_fe` → `outputs/posthoc_within_task_fe.json` (отчёт `reports/POSTHOC_WITHIN_TASK_FE.md` написан вручную) | `runs.parquet`, `outputs/e13_patch_features.csv.gz`, `outputs/paper_population_oof.csv.gz`; для проверки варианта c — `review/results/01_leaderboard.json` рецензии (скрипт останавливается, если вариант c не воспроизводит её число) | — | ≈ 35 с | — | нет |
-| рисунки статьи | `python -m src.paper_figures` → `paper_kit/figures/`, затем копия в `paper/figures/` | только `outputs/` | — | секунды | — | нет |
-| статья (`paper/`, LaTeX) | `python -m src.paper_check` → `paper/CHECK.md`; `python -m src.paper_kit.build check` → `paper_kit/CHECK.md`; `python -m src.paper_build` (`latexmk -gg -pdf`) → `paper/BUILD.md` | `paper/`, `paper_kit/12_numbers_index.md`, `paper_kit/references.bib`, `paper_kit/figures/`; для проверки индекса — источники его строк (`reports/`, `review/REVIEW.md`, `docs/LITERATURE.md`, `src/`) | — | секунды | — | нет; нужен TeX Live с `latexmk` и IEEEtran |
+| рисунки статьи | `python -m src.paper_figures` → `paper_kit/figures/` | только `outputs/` | — | секунды | — | нет |
+| индекс чисел статьи | `python -m src.paper_kit.build check` → `paper_kit/CHECK.md` | `paper_kit/12_numbers_index.md` и источники его строк (`reports/`, `review/REVIEW.md`, `docs/LITERATURE.md`, `src/`) | — | секунды | — | нет |
 | G0, ручная проверка | `python -m src.g0_human_check sample` (сделано), `analyze` (после разметки автора) | `runs.parquet`, `e7_texts.parquet`, `outputs/g0_final_messages.csv` | — | секунды | — | нет |
 
 **Скачать четыре новых прогона для E14.** Отдельного скрипта нет. Эквивалент через адаптер:
